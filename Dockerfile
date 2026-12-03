@@ -33,7 +33,15 @@ RUN apt-get update && \
         parallel \
         curl \
     && apt-get clean \
-    && rm -rf /var/lib/apt/lists/*
+    && rm -rf /var/lib/apt/lists/* \
+    && mkdir -p \
+    /config/sdks/android \
+    /config/sdks/flutter \
+    /config/sdks/java/current \
+    /config/.gradle \
+    /config/.pub-cache \
+    /config/.android \
+    /config/.extension-cache
 
 # Persistent SDK locations
 ENV SDK_ROOT=/config/sdks
@@ -52,17 +60,6 @@ ENV ANDROID_USER_HOME=/config/.android
 
 # Persistent extension cache
 ENV EXT_CACHE=/config/.extension-cache
-
-# Create persistent SDK, cache, and development directories
-RUN mkdir -p \
-    /config/sdks/android \
-    /config/sdks/flutter \
-    /config/sdks/java/current \
-    /config/.gradle \
-    /config/.pub-cache \
-    /config/.android \
-    /config/.extension-cache \
-    && chown -R 1008:1005 /config
 
 # Development PATH
 ENV PATH="${PATH}:/config/sdks/flutter/bin:/config/sdks/android/platform-tools:/config/sdks/android/cmdline-tools/latest/bin:/config/sdks/java/current/bin"
