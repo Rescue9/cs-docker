@@ -6,4 +6,4 @@ This deletes all the previous image files and forces a clean build. Gotta find a
 Make sure to change versions in Dockerfile and .env when changing below.
 
 ### Changelog:
-BUILD VERSION 1.1.4: New build test.
+BUILD VERSION 1.1.5: New build test.
