@@ -53,15 +53,15 @@ ENV ANDROID_USER_HOME=/config/.android
 # Persistent extension cache
 ENV EXT_CACHE=/config/.extension-cache
 
+# Create persistent SDK, cache, and development directories
 RUN mkdir -p \
-    "${SDK_ROOT}" \
-    "${ANDROID_HOME}" \
-    "${FLUTTER_HOME}" \
-    "${JAVA_HOME}" \
-    "${GRADLE_USER_HOME}" \
-    "${PUB_CACHE}" \
-    "${ANDROID_USER_HOME}" \
-    "${EXT_CACHE}" \
+    /config/sdks/android \
+    /config/sdks/flutter \
+    /config/sdks/java/current \
+    /config/.gradle \
+    /config/.pub-cache \
+    /config/.android \
+    /config/.extension-cache \
     && chown -R 1008:1005 /config
 
 # Development PATH
