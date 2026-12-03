@@ -53,6 +53,17 @@ ENV ANDROID_USER_HOME=/config/.android
 # Persistent extension cache
 ENV EXT_CACHE=/config/.extension-cache
 
+RUN mkdir -p \
+    "${SDK_ROOT}" \
+    "${ANDROID_HOME}" \
+    "${FLUTTER_HOME}" \
+    "${JAVA_HOME}" \
+    "${GRADLE_USER_HOME}" \
+    "${PUB_CACHE}" \
+    "${ANDROID_USER_HOME}" \
+    "${EXT_CACHE}" \
+    && chown -R 1008:1005 /config
+
 # Development PATH
 ENV PATH="${PATH}:/config/sdks/flutter/bin:/config/sdks/android/platform-tools:/config/sdks/android/cmdline-tools/latest/bin:/config/sdks/java/current/bin"
 
