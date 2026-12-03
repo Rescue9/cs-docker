@@ -3,7 +3,7 @@ FROM lscr.io/linuxserver/code-server:latest
 USER root
 
 ARG DEBIAN_FRONTEND=noninteractive
-ARG BUILD_VERSION=1.1.0
+ARG BUILD_VERSION=1.1.4
 
 # Build identification
 RUN printf 'BUILD VERSION %s\nBUILD DATE %s\n' \
